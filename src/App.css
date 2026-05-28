@@ -1,0 +1,56 @@
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+  position: relative;
+  align-items: flex-start;
+}
+
+/* Left: scrollable content column */
+.left-col {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  height: 100vh;
+  padding: 2.5rem 1.5rem 6rem 1rem;
+  background: var(--bg-page);
+  position: relative;
+}
+
+/* Right: floating panel container — provides padding/gap from edge */
+.right-col-outer {
+  width: 440px;
+  flex-shrink: 0;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  padding: 1.25rem 1rem 1.25rem 0;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.right-col-outer::-webkit-scrollbar { display: none; }
+
+/* The actual floating card */
+.right-col {
+  flex: 1;
+  background: var(--bg-dark);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.28),
+    0 2px 8px rgba(0,0,0,0.16),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 1024px) {
+  .app-layout { flex-direction: column; }
+  .left-col { height: auto; padding: 1.5rem 1rem 3rem; }
+  .right-col-outer { width: 100%; height: auto; position: relative; padding: 0 1rem 1.5rem; }
+  .right-col { border-radius: 16px; }
+}
